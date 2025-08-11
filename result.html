@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Result Portal — MIT ACADEMY OF ENGINEERING</title>
+<style>
+  :root{
+    --bg:#f3f6fb;
+    --card:#ffffff;
+    --accent:#0b66ff;
+    --muted:#6b7280;
+    --danger:#b91c1c;
+    --ok:#0b7a4d;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#eef3ff 0%,var(--bg) 100%);color:#0b1220}
+  .wrap{max-width:1100px;margin:32px auto;padding:22px;}
+  .header{display:flex;gap:18px;align-items:center;margin-bottom:18px;}
+  .logo{
+    width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);
+    display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:20px;
+    box-shadow:0 8px 30px rgba(11,102,255,0.12);
+  }
+  .title h1{margin:0;font-size:20px}
+  .title p{margin:4px 0 0;color:var(--muted);font-size:13px}
+  .affil{margin-top:10px;font-weight:600;color:var(--accent);font-size:13px}
+  .card{
+    background:var(--card);
+    border-radius:12px;
+    padding:18px;
+    box-shadow:0 8px 30px rgba(12,20,40,0.06);
+    display:grid;
+    grid-template-columns: 360px 1fr;
+    gap:20px;
+  }
+  form{display:flex;flex-direction:column;gap:12px}
+  label{font-size:13px;color:#0b1220}
+  input[type="text"], input[type="password"]{
+    padding:10px 12px;border-radius:8px;border:1px solid #e6e9ef;font-size:14px;
+  }
+  .btn{
+    margin-top:6px;padding:10px;border-radius:8px;border:none;background:var(--accent);
+    color:white;font-weight:700;cursor:pointer;font-size:15px;
+  }
+  .result-area{padding:8px 6px;overflow:auto}
+  .hidden{display:none}
+  .sheet{
+    background:linear-gradient(180deg,#ffffff,#fbfdff);
+    border-radius:10px;padding:18px;border:1px solid #eef2ff;
+  }
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  table th, table td{padding:8px 10px;border-bottom:1px solid #f1f5f9;text-align:left}
+  table th{background:#fbfdff;font-weight:700}
+  .totals{margin-top:12px;display:flex;gap:14px;flex-wrap:wrap}
+  .totals .pill{background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #eef2ff}
+  .note{font-size:12px;color:var(--muted);margin-top:10px}
+  .error{color:var(--danger);font-weight:700}
+  .success{color:var(--ok);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="logo">MIT</div>
+    <div class="title">
+      <h1>Student Result Access Portal</h1>
+      <p>Secure grade-sheet access</p>
+      <div class="affil">MIT ACADEMY OF ENGINEERING, PUNE <span>(Affiliated to Savitribai Phule Pune University)</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div>
+      <form id="authForm" autocomplete="off">
+        <label for="prn">PRN</label>
+        <input id="prn" type="text" placeholder="Enter PRN" required>
+        <label for="pwd">Password</label>
+        <input id="pwd" type="password" placeholder="Enter password" required>
+        <button id="submitBtn" class="btn" type="submit">Submit</button>
+        <div id="msg" class="note"></div>
+      </form>
+    </div>
+
+    <div class="result-area">
+      <!-- Ritesh Paul -->
+      <div id="sheetRitesh" class="sheet hidden">
+        <h2>GRADE SHEET - SEMESTER II (May 2025)</h2>
+        <p><strong>Student Name:</strong> RITESH PAUL &nbsp; <strong>Roll No.:</strong> CS4-77 &nbsp; <strong>PRN:</strong> 202401040081</p>
+        <table>
+          <thead>
+            <tr><th>Sr.</th><th>Course Name</th><th>Credits</th><th>Marks</th><th>Grade</th><th>Grade Point</th><th>Earned GP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>2301103T - Statistics & Calculus</td><td>3.0</td><td>78</td><td>A+</td><td>10</td><td>30</td></tr>
+            <tr><td>2</td><td>2301103L - Statistics (Practical)</td><td>1.0</td><td>76</td><td>A</td><td>9</td><td>9</td></tr>
+            <tr><td>3</td><td>2301104T - Science of Nature</td><td>3.0</td><td>74</td><td>B+</td><td>8</td><td>24</td></tr>
+            <tr><td>4</td><td>2301104L - Science of Nature (Prac)</td><td>1.0</td><td>75</td><td>A</td><td>9</td><td>9</td></tr>
+            <tr><td>5</td><td>2304102T - Essentials of DS</td><td>2.0</td><td>80</td><td>A</td><td>9</td><td>18</td></tr>
+            <tr><td>6</td><td>2304102L - Essentials of DS (Prac)</td><td>1.0</td><td>72</td><td>A+</td><td>10</td><td>10</td></tr>
+            <tr><td>7</td><td>2303101T - Applied Mechanics (Theory)</td><td>2.0</td><td>77</td><td>A+</td><td>10</td><td>20</td></tr>
+            <tr><td>8</td><td>2303101L - Applied Mechanics (Prac)</td><td>1.0</td><td>73</td><td>A</td><td>9</td><td>9</td></tr>
+            <tr><td>9</td><td>2309101T - Design Thinking (Theory)</td><td>1.0</td><td>76</td><td>A</td><td>9</td><td>9</td></tr>
+            <tr><td>10</td><td>2309101L - Design Thinking (Prac)</td><td>1.0</td><td>78</td><td>A</td><td>9</td><td>9</td></tr>
+            <tr><td>11</td><td>2304162T - Data Visualization (Theory)</td><td>1.0</td><td>75</td><td>A</td><td>9</td><td>9</td></tr>
+            <tr><td>12</td><td>2304162L - Data Visualization (Prac)</td><td>1.0</td><td>74</td><td>A</td><td>9</td><td>9</td></tr>
+            <tr><td>13</td><td>2304111T - Discrete Structure</td><td>2.0</td><td>79</td><td>A</td><td>9</td><td>18</td></tr>
+            <tr><td>14</td><td>2307183L - Creative Technologies</td><td>2.0</td><td>72</td><td>A</td><td>9</td><td>18</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Total Credits:</strong> 21.0 &nbsp; <strong>Total GP:</strong> 193.2 &nbsp; <strong>CGPA:</strong> 7.98 &nbsp; <strong>Result:</strong> PASS</p>
+        <button onclick="downloadFile('Ritxxx Pxxx.docx')" class="btn" style="background:#0b7a4d">Download Original DOCX</button>
+      </div>
+
+      <!-- Yash Galande -->
+      <div id="sheetYash" class="sheet hidden">
+        <h2>GRADE SHEET - SEMESTER II (May 2025)</h2>
+        <p><strong>Student Name:</strong> GALANDE YASH CHANDRAKANT &nbsp; <strong>Roll No.:</strong> CS4-68 &nbsp; <strong>PRN:</strong> 202401040179</p>
+        <table>
+          <thead>
+            <tr><th>Sr.</th><th>Course Name</th><th>Credits</th><th>Marks</th><th>Grade</th><th>Grade Point</th><th>Earned GP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>2301103T - Statistics & Calculus</td><td>3.0</td><td>91</td><td>A+</td><td>10</td><td>30</td></tr>
+            <tr><td>2</td><td>2301103L - Statistics (Practical)</td><td>1.0</td><td>86</td><td>A</td><td>9</td><td>9</td></tr>
+            <tr><td>3</td><td>2301104T - Science of Nature</td><td>3.0</td><td>78</td><td>B+</td><td>8</td><td>24</td></tr>
+            <tr><td>4</td><td>2301104L - Science of Nature (Prac)</td><td>1.0</td><td>85</td><td>A</td><td>9</td><td>9</td></tr>
+            <tr><td>5</td><td>2304102T - Essentials of DS</td><td>2.0</td><td>83</td><td>A</td><td>9</td><td>18</td></tr>
+            <tr><td>6</td><td>2304102L - Essentials of DS (Prac)</td><td>1.0</td><td>92</td><td>A+</td><td>10</td><td>10</td></tr>
+            <tr><td>7</td><td>2303101T - Applied Mechanics (Theory)</td><td>2.0</td><td>95</td><td>A+</td><td>10</td><td>20</td></tr>
+            <tr><td>8</td><td>2303101L - Applied Mechanics (Prac)</td><td>1.0</td><td>85</td><td>A</td><td>9</td><td>9</td></tr>
+            <tr><td>9</td><td>2309101T - Design Thinking (Theory)</td><td>1.0</td><td>82</td><td>A</td><td>9</td><td>9</td></tr>
+            <tr><td>10</td><td>2309101L - Design Thinking (Prac)</td><td>1.0</td><td>86</td><td>A</td><td>9</td><td>9</td></tr>
+            <tr><td>11</td><td>2304162T - Data Visualization (Theory)</td><td>1.0</td><td>84</td><td>A</td><td>9</td><td>9</td></tr>
+            <tr><td>12</td><td>2304162L - Data Visualization (Prac)</td><td>1.0</td><td>87</td><td>A</td><td>9</td><td>9</td></tr>
+            <tr><td>13</td><td>2304111T - Discrete Structure</td><td>2.0</td><td>84</td><td>A</td><td>9</td><td>18</td></tr>
+            <tr><td>14</td><td>2307183L - Creative Technologies</td><td>2.0</td><td>85</td><td>A</td><td>9</td><td>18</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Total Credits:</strong> 21.0 &nbsp; <strong>Total GP:</strong> 193.2 &nbsp; <strong>CGPA:</strong> 9.20 &nbsp; <strong>Result:</strong> PASS</p>
+        <button onclick="downloadFile('Result.docx')" class="btn" style="background:#0b7a4d">Download Original DOCX</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const users = {
+    "202401040081": {pwd:"77", sheetId:"sheetRitesh"},
+    "202401040179": {pwd:"68", sheetId:"sheetYash"}
+  };
+
+  document.getElementById('authForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const prn = document.getElementById('prn').value.trim();
+    const pwd = document.getElementById('pwd').value.trim();
+    const msg = document.getElementById('msg');
+    document.querySelectorAll('.sheet').forEach(s => s.classList.add('hidden'));
+
+    if(users[prn] && users[prn].pwd === pwd){
+      msg.innerHTML = "<span class='success'>Access granted.</span>";
+      document.getElementById(users[prn].sheetId).classList.remove('hidden');
+    } else {
+      msg.innerHTML = "<span class='error'>Invalid PRN or password.</span>";
+    }
+  });
+
+  function downloadFile(filename){
+    const a = document.createElement('a');
+    a.href = filename;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+</script>
+</body>
+</html>
